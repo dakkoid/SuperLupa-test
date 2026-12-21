@@ -2,7 +2,7 @@ import {createLina} from './lina.js?v=botany'
 const $=s=>document.querySelector(s), all=s=>Array.from(document.querySelectorAll(s))
 const video=$('video'), panel=$('aside'), voice=new Audio(), scope=$('#scope')
 let level=0, actor, tips, current=0, frame
-const guideReady=Promise.all([createLina(),fetch('media/tips.json').then(r=>r.json())]).then(([a,t])=>{
+const guideReady=Promise.all([createLina(),fetch('media/tips.json?v=sketch').then(r=>r.json())]).then(([a,t])=>{
  actor=a;tips=t;$('.actor').append(actor.svg)
 })
 function draw(){
@@ -18,7 +18,7 @@ function closeGuide(){
 function speak(i){
  video?.pause()
  closeGuide()
- current=i;voice.src='media/tip'+i+'.mp3'
+ current=i;voice.src='media/tip'+i+'.mp3?v=sketch'
  panel.hidden=false
  $('aside p').textContent='…'
  voice.play().catch(()=>$('#repeat').textContent='Послушать')

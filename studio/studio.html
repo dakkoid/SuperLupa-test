@@ -9,7 +9,7 @@ const hero=await load('img/hero.png'),old=await load('old.jpg')
 const c=document.createElement('canvas'),g=c.getContext('2d')
 c.width=720;c.height=1080
 await Promise.all([500,600,700,800,900].map(w=>document.fonts.load(w+' 42px Montserrat','Люма')))
-const labels=[['УМНАЯ ЛУПА','Один лист.','Сотни дорог.'],['ПРОВОДНИК','Лина','Исследовательница'],['ОПТИКА','Обычная','лупа'],['УВЕЛИЧЕНИЕ','В пять раз','ближе'],['УЗОР ЛИСТА','От жилки','к жилке'],['10×   →   20×','Тончайшая','сетка'],['НА СТЕКЛЕ','Размер','участка'],['УМНАЯ ЛУПА','Люма','Фокус на деталях']]
+const labels=[['ДНЕВНИК ЛИНЫ','Рисунок','по памяти'],['ПЕРВЫЙ НАБРОСОК','Лина','Полевой дневник'],['КАЗАЛОСЬ БЫ','Вот и','готово?'],['УМНАЯ ЛУПА ЛЮМА','Проверка','под лупой'],['НА ПОЛЯХ','Пропустила','развилку'],['10×   →   20×','Ещё одна…','И ещё!'],['ЗАМЕТКА СЕБЕ','Заточить','карандаш'],['СЛЕДУЮЩАЯ СТРАНИЦА','А у тебя','что за окном?']]
 window.frame=async n=>{
  const t=n/30
  let i=0,d=t
@@ -29,6 +29,33 @@ window.frame=async n=>{
   model.setPose(x,-x*.32,level)
   shot(document.querySelector('canvas'),i>=4?485:450,i>=4?470:450,[0,865-90*u,0,740-155*u,585-45*u,520-85*u,440-45*u][i])
  }
+ if(i===1||i===7){
+  g.fillStyle='#fff8df';g.fillRect(0,0,720,720)
+  g.fillStyle='#bfcfb8'
+  for(let x=15;x<720;x+=30)for(let y=15;y<720;y+=30)g.fillRect(x,y,2,2)
+  g.save();g.translate(360,356);g.rotate(-.82)
+  g.strokeStyle='#225242';g.lineWidth=5;g.lineCap='round'
+  function line(path,k){g.setLineDash([1600*Math.max(0,Math.min(1,k)),2000]);g.stroke(new Path2D(path))}
+  line('M-245 0 Q-140 -254 284 0 Q-140 254 -245 0Z',i===1?u*2:1)
+  line('M-312 0 L284 0',i===1?(u-.55)*1.4:1)
+  if(i===7)for(let j=0;j<10;j++)for(let sign of [-1,1]){
+   g.save();g.scale(1,sign);g.translate(-218+j*42,0)
+   const x=-218+j*42
+   const height=X=>{const f=(Math.sqrt(210*210+4*319*(X+245))-210)/638;return 508*f*(1-f)}
+   const h=height(x+84),k=u*14-j
+   g.lineWidth=5;line('M0 0 Q45 -15 84 '+(-h),k*.09)
+   g.lineWidth=2
+   const pt=(t,H)=>[90*t-6*t*t,-30*t*(1-t)-H*t*t]
+   if(j>0)for(let l=1;l<5;l++){
+    const a=pt(l/5,h),b=pt(l/5,height(x+42))
+    line('M'+a+' l-16 -6 L'+[b[0]-42,b[1]],(k-.4)*.04)
+   }
+   g.restore()
+  }
+  g.restore()
+  txtNote()
+  function txtNote(){g.fillStyle='#294f40';g.font='italic 40px Georgia';g.fillText(i===1?'По памяти':'Под лупой',42,70)}
+ }
  g.restore()
  g.fillStyle='#bbef67';g.fillRect(0,720,720,5)
   g.fillStyle='#547758';g.beginPath();g.roundRect(26,754,246,301,123);g.fill()
@@ -44,3 +71,4 @@ window.frame=async n=>{
  return c.toDataURL('image/jpeg',.96).split(',')[1]
 }
 </script>
+
