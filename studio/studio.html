@@ -1,0 +1,46 @@
+<!doctype html><meta charset="utf-8"><link rel="stylesheet" href="fonts.css">
+<div style="width:900px;height:900px"><canvas style="width:100%;height:100%"></canvas></div>
+<script type="module">
+import {createLina} from './js/lina.js'
+import {mountLoupe} from './js/loupe3d.js'
+const lina=await createLina(),model=await mountLoupe(document.querySelector('div')),clips=await(await fetch('film.json')).json()
+const load=async src=>{let i=new Image;i.src=src;await i.decode();return i}
+const hero=await load('img/hero.png'),old=await load('old.jpg')
+const c=document.createElement('canvas'),g=c.getContext('2d')
+c.width=720;c.height=1080
+await Promise.all([500,600,700,800,900].map(w=>document.fonts.load(w+' 42px Montserrat','Люма')))
+const labels=[['УМНАЯ ЛУПА','Один лист.','Сотни дорог.'],['ПРОВОДНИК','Лина','Исследовательница'],['ОПТИКА','Обычная','лупа'],['УВЕЛИЧЕНИЕ','В пять раз','ближе'],['УЗОР ЛИСТА','От жилки','к жилке'],['10×   →   20×','Тончайшая','сетка'],['НА СТЕКЛЕ','Размер','участка'],['УМНАЯ ЛУПА','Люма','Фокус на деталях']]
+window.frame=async n=>{
+ const t=n/30
+ let i=0,d=t
+ while(i<7&&d>=clips[i][0])d-=clips[i++][0]
+ let u=d/clips[i][0],env=clips[i][1],k=Math.floor(d*30)
+ let v=Math.min(1,((env[k]||0)*.6+(env[k-1]||0)*.2+(env[k+1]||0)*.2)*1.65)
+ lina.pose(t,v)
+ const img=await load('data:image/svg+xml;charset=utf-8,'+encodeURIComponent(new XMLSerializer().serializeToString(lina.svg)))
+ g.fillStyle='#082f28';g.fillRect(0,0,720,1080)
+ g.save();g.beginPath();g.rect(0,0,720,720);g.clip()
+ const shot=(pic,x,y,w)=>g.drawImage(pic,x-w/2,y-w/2,w,w,0,0,720,720)
+ if(i===0||i===7)shot(hero,hero.width*.46,hero.width*.44,hero.width*(i===0?.88-.21*u:.72+.15*u))
+ else if(i===2)shot(old,410,696,695-100*u)
+ else{
+  const level=[0,0,0,1,1,u<.49?2:3,2][i]
+  const x=[0,-1+1.5*u,0,.55-u*1.2,-.65+1.6*u,.95-1.2*u,-.25+.4*u][i]
+  model.setPose(x,-x*.32,level)
+  shot(document.querySelector('canvas'),i>=4?485:450,i>=4?470:450,[0,865-90*u,0,740-155*u,585-45*u,520-85*u,440-45*u][i])
+ }
+ g.restore()
+ g.fillStyle='#bbef67';g.fillRect(0,720,720,5)
+ g.fillStyle='#387156';g.beginPath();g.arc(154,934,141,0,7);g.fill()
+ g.drawImage(img,5,716+Math.max(0,1-t*3)*340,308,359)
+ const [tag,h,b]=labels[i]
+ function txt(s,y,z,weight,color){
+  g.fillStyle=color;g.font=weight+' '+z+'px Montserrat';g.fillText(s,319,y,380)
+ }
+ g.save();g.translate(0,22*Math.exp(-d*10));g.globalAlpha=Math.min(1,d*7+.18)
+ txt(tag,810,21,700,'#bcf875');txt(h,886,i===7||i===1?69:50,800,'white')
+ txt(b,946,i===1||i===7?30:50,i===1||i===7?500:800,'white');g.restore()
+ for(let j=0;j<8;j++){g.fillStyle='#497263';g.fillRect(319+46*j,1011,37,5);g.fillStyle='#baf774';g.fillRect(319+46*j,1011,j<i?37:j===i?37*u:0,5)}
+ return c.toDataURL('image/jpeg',.96).split(',')[1]
+}
+</script>

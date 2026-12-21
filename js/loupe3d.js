@@ -466,7 +466,7 @@ export async function mountLoupe(host, { onLevel } = {}) {
   composer.addPass(new OutputPass());
 
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  canvas.tabIndex = 0; canvas.style.touchAction = 'none';
+  canvas.tabIndex = 0; canvas.style.touchAction = 'pan-y pinch-zoom';
   let aspect = 1, onResize = null;
   function resize() {
     const w = host.clientWidth, h = host.clientHeight;
@@ -477,7 +477,7 @@ export async function mountLoupe(host, { onLevel } = {}) {
   new ResizeObserver(resize).observe(host); resize();
 
   // ---- state
-  const st = { level: 0, from: 0, to: 0, k: 1, pill: 0, auto: !reduce, timer: 0, cardT: 1, measT: 1, logM: Math.log(2), card: null };
+  const st = { level: 0, from: 0, to: 0, k: 1, pill: 0, auto: false, timer: 0, cardT: 1, measT: 1, logM: Math.log(2), card: null };
   const F = new THREE.Vector3(.4, 0, .1), T = F.clone(), Fv = new THREE.Vector3(), tgt = new THREE.Vector3();
   let t = 0, idle = 99, dragging = false;
   const ray = new THREE.Raycaster(), plane = new THREE.Plane(new THREE.Vector3(0, 1, 0), 0), ndc = new THREE.Vector2(), hit = new THREE.Vector3();
@@ -493,7 +493,7 @@ export async function mountLoupe(host, { onLevel } = {}) {
   canvas.addEventListener('pointerup', end); canvas.addEventListener('pointercancel', end); canvas.addEventListener('lostpointercapture', end);
   canvas.addEventListener('keydown', (e) => {
     const k = { ArrowLeft: [-.3, 0], ArrowRight: [.3, 0], ArrowUp: [0, -.3], ArrowDown: [0, .3] }[e.key];
-    if (k) { T.x += k[0]; T.z += k[1]; if (T.length() > 4.2) T.setLength(4.2); idle = 0; e.preventDefault(); }
+    if (k) { host.classList.add("touched"); T.x += k[0]; T.z += k[1]; if (T.length() > 4.2) T.setLength(4.2); idle = 0; e.preventDefault(); }
     const n = { '1': 0, '2': 1, '3': 2, '4': 3 }[e.key]; if (n !== undefined) setLevel(n, true);
   });
 
@@ -510,7 +510,7 @@ export async function mountLoupe(host, { onLevel } = {}) {
   function layout(dt) {
     // camera: slow sway, follows the loupe a little
     tgt.lerp(new THREE.Vector3(F.x * .6, 0, F.z * .6), 1 - Math.pow(.2, dt));
-    const az = .12 + (reduce ? 0 : .18 * Math.sin(t * .07)), el = .88, dist = 10.2 * Math.max(1, .82 / aspect);
+    const az = .12 + (reduce ? 0 : .18 * Math.sin(t * .07)), el = .88, dist = (host.id==="scope" ? 7.65 : 10.2) * Math.max(1, .82 / aspect);
     camera.position.set(tgt.x + dist * Math.sin(az) * Math.cos(el), dist * Math.sin(el), tgt.z + dist * Math.cos(az) * Math.cos(el));
     camera.lookAt(tgt.x, 1.0, tgt.z + .7); camera.updateMatrixWorld();
     // the lens centre sits on the camera ray through the focus point, so the centre of the glass looks exactly at F
@@ -531,7 +531,7 @@ export async function mountLoupe(host, { onLevel } = {}) {
   }
   function update(dt) {
     t += dt; idle += dt;
-    if (!dragging && idle > 3.5 && !reduce) {                               // drift along the leaf on its own
+    if (!dragging && !host.classList.contains("touched") && idle > 3.5 && !reduce) {                               // drift along the leaf on its own
       const [x, z] = leafPoint(LEAF.L * (.5 + .27 * Math.sin(t * .085)), .5 * Math.sin(t * .19 + 1));
       T.set(x, 0, z);
     }
