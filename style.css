@@ -13,7 +13,7 @@ nav a{font-weight:600}
 nav a:hover,.more:hover,.watch:hover,[data-tip]:hover{color:#56a43c}
 .guide{gap:10px;font-size:14px;border:1px solid #c8d4be;background:#ffffff80;padding:5px 17px 5px 5px;border-radius:50px}
 .guide span{overflow:hidden;width:38px;height:38px;border-radius:50%;background:#dcecb2}
-.guide img{width:51px;height:auto;margin:-2px 0 0 -4px}
+.guide img{width:57px;height:auto;margin:-3px 0 0 -7px}
 .menu{display:none}
 .hero{position:relative;display:flex;align-items:center;min-height:clamp(585px,50vw,840px);overflow:hidden;background:linear-gradient(120deg,#f6f8ef,#e8efdd)}
 .copy{z-index:1;padding:60px 0 68px var(--pad)}
@@ -91,7 +91,7 @@ section.pad{gap:4vw;grid-template-columns:1fr 1fr}#scope{aspect-ratio:.85}
 header{height:72px}.brand{font-size:23px}.brand svg{width:32px}
 nav{display:none;position:absolute;top:100%;background:var(--paper);width:100%;left:0;padding:24px var(--pad);box-shadow:0 15px 22px #06271118}
 nav.open{display:grid;gap:24px}.menu{display:block;font-size:22px;margin-left:18px}
-.guide{margin-left:auto;padding:3px 10px 3px 3px;gap:6px;font-size:12px}.guide span{width:32px;height:32px}.guide img{width:42px}
+.guide{margin-left:auto;padding:3px 10px 3px 3px;gap:6px;font-size:12px}.guide span{width:32px;height:32px}.guide img{width:48px;margin-left:-6px}
 .hero{display:block;background:var(--paper)}.copy{padding:40px var(--pad) 0;position:relative}
 .tag{font-size:10px}h1{font-size:clamp(46px,13.6vw,86px);margin:19px 0}
 p,.copy p{font-size:15px;max-width:450px}.actions{margin-top:22px;font-size:13px}

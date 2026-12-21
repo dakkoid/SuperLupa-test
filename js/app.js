@@ -1,4 +1,4 @@
-import {createLina} from './lina.js'
+import {createLina} from './lina.js?v=botany'
 const $=s=>document.querySelector(s), all=s=>Array.from(document.querySelectorAll(s))
 const video=$('video'), panel=$('aside'), voice=new Audio(), scope=$('#scope')
 let level=0, actor, tips, current=0, frame

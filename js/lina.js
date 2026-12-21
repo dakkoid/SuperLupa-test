@@ -1,14 +1,14 @@
 export async function createLina(){
- const source=await (await fetch(new URL('../lina.svg',import.meta.url))).text()
+ const source=await (await fetch(new URL('../lina.svg?v=botany',import.meta.url))).text()
  const svg=new DOMParser().parseFromString(source,'image/svg+xml').documentElement
  const part=id=>svg.querySelector('#'+id)
  const move=(id,attr)=>part(id).setAttribute('transform',attr)
  function pose(t,v=0){
   const sin=Math.sin, bounce=2*sin(t*3)-2*v
   move('body','translate(0 '+bounce+')')
-  move('head','translate(0 '+bounce+') rotate('+(3*sin(t*2)+v*2)+' 164 216)')
-  move('armRight','rotate('+(6+9*sin(t*3)+5*v)+' 213 263)')
-  move('armLeft','rotate('+(4*sin(t*3.2))+' 110 253)')
+  move('head','translate(0 '+bounce+') rotate('+(3.5*sin(t*1.7)+v*1.4)+' 164 216)')
+  move('armRight','rotate('+(2+2.7*sin(t*2.2)+1.5*v)+' 268 340)')
+    move('hairBack','rotate('+(1.8*sin(t*1.7))+' 165 170)')
   move('brows','translate(0 '+(-3*v)+')')
   const blink=Math.max(.055,Math.min(1,Math.abs(t%3.4-2.6)*10,Math.abs(t%7-1.2)*12))
   move('eyes','translate(0 166) scale(1 '+blink+') translate(0 -166)')

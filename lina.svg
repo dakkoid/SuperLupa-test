@@ -1,62 +1,77 @@
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" viewBox="0 0 360 420" width="720" height="840" stroke="#352838" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
-<title>Лина — исследовательница</title>
-<defs>
- <linearGradient id="hair" x2=".2" y2="1"><stop stop-color="#b75b39"/><stop offset=".55" stop-color="#74332c"/><stop offset="1" stop-color="#422132"/></linearGradient>
- <linearGradient id="coat" x2=".3" y2="1"><stop stop-color="#ffef8e"/><stop offset=".5" stop-color="#ffc340"/><stop offset="1" stop-color="#ee8322"/></linearGradient>
- <radialGradient id="face"><stop stop-color="#fff0d0"/><stop offset=".8" stop-color="#ffdfb5"/><stop offset="1" stop-color="#ffb58f"/></radialGradient>
- <linearGradient id="iris" x2="0" y2="1"><stop stop-color="#1f1631"/><stop offset=".6" stop-color="#21474b"/><stop offset="1" stop-color="#25bd93"/></linearGradient>
- <linearGradient id="glass" x2=".5" y2="1"><stop stop-color="#5bd9da"/><stop offset="1" stop-color="#c0fff0" stop-opacity=".5"/></linearGradient>
-</defs>
-<g id="boots" inkscape:groupmode="layer" inkscape:label="01 • Сапожки">
- <path fill="#2b5962" d="M120 302h88l1 65-35 4-10-44-9 44-36-4Z"/>
- <path fill="#138978" d="M111 345h48l-4 50H87q-6-22 24-26Zm58 0h48v24q30 4 24 26h-68Z"/>
- <path d="M89 389h65m21 0h65m-128-36h45m14 0h45" fill="none"/>
- <path d="M96 381l10-5m125 5-9-5" stroke="#91ecba"/>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" viewBox="0 0 360 420" width="720" height="840" fill="#222047" stroke-linecap="round" stroke-linejoin="round">
+<title>Лина • Ботанический дневник</title>
+<desc>Портрет девушки в широкополой шляпе с веточкой и ромашкой. Векторная иллюстрация для Люмы.</desc>
+<g id="hairBack" inkscape:groupmode="layer" inkscape:label="01 · Волны волос">
+ <path d="M91 109Q182 38 248 122C277 172 241 211 275 239S306 310 252 337L74 344C-6 323 19 267 48 245C96 205 40 166 91 109"/>
+ <path fill="#413778" d="M78 169C101 249 22 246 46 311C38 261 121 257 78 169M236 164C234 254 296 238 273 300C277 245 209 267 236 164"/>
+ <path d="M74 194C68 267-2 236 27 307M248 185Q250 218 275 228" fill="none" stroke="#222047" stroke-width="5"/>
 </g>
-<g id="body" inkscape:groupmode="layer" inkscape:label="02 • Куртка и рюкзак">
- <rect x="83" y="231" width="156" height="88" rx="26" fill="#135056"/>
- <path d="M111 275Q65 215 106 202h117q36 14-7 73" fill="url(#coat)"/>
- <g id="armLeft"><path d="M117 237q-30 1-49 52l31 13 26-39" fill="url(#coat)"/><path fill="#ffcca4" d="M75 290c-27 26 14 46 20 8Z"/></g>
- <path d="M125 222h77q19 47 21 100-60 14-120 0 0-46 22-100Z" fill="url(#coat)"/>
- <path d="M163 244v82m-50-33 26-7m74 7-26-7" stroke="#9b4c24" stroke-width="4"/>
- <path fill="#15645b" d="M112 224q-5 28 52 40 60-11 48-40Z"/>
- <path fill="#24af83" d="M176 254q23 9 29 28l-19-1-17-23Z"/>
- <rect x="156" y="262" width="13" height="18" rx="5" fill="white" stroke-width="3"/>
-</g>
-<g id="head" inkscape:groupmode="layer" inkscape:label="03 • Голова и причёска">
- <circle cx="127" cy="56" r="44" fill="url(#hair)"/>
- <path d="M97 47q10-28 41-23" fill="none" stroke="#e99557" stroke-width="8"/>
- <path fill="#1cb48a" d="M94 70q16-31 74-26l7 29Z"/>
- <path fill="url(#hair)" d="M44 177C21 48 167 5 251 78Q292 112 278 181l9 23-13-2q-6 36-77 28H88q-42 1-53-34l12 3Z"/>
- <path fill="url(#face)" d="M67 145q-32-3-16 31l20 8c15 72 179 72 187-1q31-18 17-35l-17-3q-4-65-96-66T67 145Z"/>
- <path fill="url(#hair)" d="M59 172Q42 116 76 87q71-61 154-18 49 29 33 112-10-18-17-50-55 0-91-48-14 35-67 46l14-18q-21 8-43 61Z" stroke-width="3"/>
- <path d="M81 88q24-23 50-24m62 10 13 8" stroke="#e88c57" stroke-width="9" fill="none"/>
- <g id="pin" fill="#89de5c" stroke-width="4"><path d="M239 95q-34-4-27-41 29 10 27 41Z"/><path d="M239 95q14-34 44-22-9 31-44 22Z" fill="#34be80"/><circle cx="238" cy="96" r="8" fill="#ffd24e"/></g>
- <g id="cheeks" fill="#ff987e" stroke="none"><ellipse cx="94" cy="193" rx="21" ry="10"/><ellipse cx="234" cy="193" rx="21" ry="10"/></g>
- <path id="brows" d="M96 138q10-8 23-5m90 0q11-4 23 5" fill="none" stroke="#763a32"/>
- <g id="eyes">
- <g id="eye0" transform="translate(114 166)">
- <ellipse rx="18" ry="23" fill="white" stroke="none"/><ellipse rx="14" ry="21" fill="url(#iris)" stroke-width="3"/>
- <circle cy="-4" r="10" fill="#211a2b" stroke="none"/>
- <path d="M-17-10q12-20 34 0m-34 0 -5-5" fill="none"/>
- <g fill="white" stroke="none"><circle cx="-5" cy="-10" r="6"/><circle cx="6" cy="6" r="3"/></g></g>
-<g id="eye1" transform="translate(214 166)">
- <ellipse rx="18" ry="23" fill="white" stroke="none"/><ellipse rx="14" ry="21" fill="url(#iris)" stroke-width="3"/>
- <circle cy="-4" r="10" fill="#211a2b" stroke="none"/>
- <path d="M-17-10q12-20 34 0m0 0 5-5" fill="none"/>
- <g fill="white" stroke="none"><circle cx="-5" cy="-10" r="6"/><circle cx="6" cy="6" r="3"/></g></g>
+<g id="body" inkscape:groupmode="layer" inkscape:label="02 · Блуза с растительным орнаментом">
+ <path fill="#ed4c43" d="M128 262Q58 262 50 312L32 370Q78 412 177 410Q263 411 306 370L270 296Q253 267 200 261Z"/>
+ <path fill="#bc3445" d="M95 323L66 391L99 401ZM227 310L255 398L285 383Z"/>
+ <path fill="#ffa16e" d="M131 202L192 208L199 269L161 321L124 267Z"/>
+ <path fill="#cf5347" d="M130 212L193 218L195 245Q165 266 128 250Z"/>
+ <g id="collar" fill="#ffefce">
+  <path d="M126 254Q142 275 162 307L114 290L95 266Z"/>
+  <path d="M197 251L162 307L211 288L226 263Z"/>
  </g>
- <g id="glasses" fill="none" stroke="#234148"><circle cx="112" cy="167" r="39"/><circle cx="216" cy="167" r="39"/><path d="M151 164q13-11 26 0M73 159l-12-5m194 5 10-5"/>
- <path stroke="white" stroke-opacity=".85" d="M82 162q2-13 13-20m91 20q2-13 13-20"/></g>
- <path d="M161 184q3 3 6 0" fill="none" stroke="#d97d60" stroke-width="3"/>
- <g id="speech" stroke-width="4"><path id="mouth" d="M151 202Q164 216 177 202Q164 216 151 202Z" fill="#672236"/><ellipse id="tongue" cx="164" cy="214" rx="7" ry="3" fill="#ff9494" opacity="0" stroke="none"/></g>
+ <path d="M162 310V405" stroke="#9c2e43" stroke-width="3"/>
+ <g fill="#ffdfab"><circle cx="172" cy="330" r="4"/><circle cx="172" cy="361" r="4"/><circle cx="172" cy="392" r="4"/></g>
+ <g id="print" fill="#ff9472">
+  <path d="M112 384Q110 350 137 340Q140 370 112 384M112 384Q87 365 103 346Q116 360 112 384M112 387Q130 370 147 384Q135 397 112 387"/>
+  <path d="M220 359Q197 342 201 317Q221 325 220 359M221 360Q224 327 243 328Q241 349 221 360M219 362Q198 364 190 348Q209 346 219 362"/>
+  <path d="M66 340Q56 322 75 301Q85 325 66 340"/>
+ </g>
 </g>
-<g id="armRight" inkscape:groupmode="layer" inkscape:label="04 • Рука с лупой">
- <path d="M208 246q15 3 38 20l21-20 19 25q-36 60-81 8" fill="url(#coat)"/>
- <g id="lens" transform="rotate(18 282 244)">
- <rect x="274" y="202" width="16" height="71" rx="6" fill="#238479"/>
- <circle cx="282" cy="169" r="39" fill="#f2fff8"/><circle cx="282" cy="169" r="32" fill="url(#glass)" stroke-width="3"/>
- <path d="M260 166q2-13 16-19m17 43 7-6" stroke="white" stroke-width="6" fill="none"/></g>
- <path d="M263 252q-6-24 8-19 22-11 24 8t-20 24Z" fill="#ffd3a8"/>
+<g id="head" inkscape:groupmode="layer" inkscape:label="03 · Портрет">
+ <ellipse cx="165" cy="123" rx="148" ry="43" fill="#668646" transform="rotate(-9 165 123)"/>
+ <path d="M79 151Q72 68 175 65Q271 83 235 181L196 194L97 181Z"/>
+ <g id="ears" fill="#f69266"><circle cx="98" cy="170" r="20"/><circle cx="229" cy="170" r="20"/></g>
+ <g id="earrings" stroke="#ffdc6c" fill="none" stroke-width="6"><ellipse cx="92" cy="197" rx="10" ry="16"/><ellipse cx="235" cy="197" rx="10" ry="16"/></g>
+ <path fill="#ffae7e" d="M97 130Q145 121 186 88Q191 131 228 140L224 182C222 210 189 239 164 239S106 212 103 185Z"/>
+ <path fill="#ef885e" d="M97 130Q161 88 186 88Q200 113 218 128L114 153L106 179Z"/>
+ <path d="M88 152Q163 146 189 102Q189 139 236 149L221 94L111 98Z"/>
+ <g id="blush" fill="#f17a60"><ellipse cx="122" cy="184" rx="15" ry="9"/><ellipse cx="205" cy="184" rx="15" ry="9"/></g>
+ <path id="brows" d="M116 153Q126 146 139 150M187 150Q199 145 210 152" stroke="#332044" stroke-width="5" fill="none"/>
+ <g id="eyes">
+  <path fill="#fff9db" d="M115 167Q131 151 145 167Q132 181 115 167M183 167Q195 151 213 167Q197 181 183 167"/>
+  <ellipse cx="131" cy="166" rx="7" ry="9"/><ellipse cx="197" cy="166" rx="7" ry="9"/>
+  <path d="M110 159L118 163Q134 151 146 168Q131 158 116 170ZM218 159L210 163Q194 151 182 168Q197 158 212 170Z"/>
+  <g fill="white"><circle cx="133" cy="163" r="2"/><circle cx="199" cy="163" r="2"/></g>
+ </g>
+ <g id="freckles" fill="#a3433f"><circle cx="123" cy="181" r="2"/><circle cx="131" cy="187" r="2"/><circle cx="139" cy="180" r="1.7"/><circle cx="205" cy="181" r="2"/><circle cx="197" cy="187" r="2"/><circle cx="189" cy="180" r="1.7"/></g>
+ <path d="M163 164L154 188Q159 193 169 189Z" fill="#de6049"/>
+ <g id="speech"><path id="mouth" d="M151 202Q164 216 177 202Q164 216 151 202Z" fill="#792032" stroke="#912735" stroke-width="4"/><ellipse id="tongue" cx="164" cy="214" rx="6" ry="2.5" fill="#ff9391" opacity="0"/></g>
+ <g id="hat" transform="rotate(-9 165 123)">
+  <path fill="#d8ef8c" d="M81 111L101 43C109 16 209 16 219 43L245 108Z"/>
+  <path fill="#b2d563" d="M177 27Q208 29 219 43L245 108H206Z"/>
+  <path fill="#6154bd" d="M91 78Q151 87 232 75L241 99L83 103Z"/>
+  <path fill="#e4f69c" d="M17 123Q18 94 152 94Q307 91 313 123Q213 108 17 123"/>
+  <path d="M31 116Q155 90 299 115M110 55L105 68M123 48L118 69" fill="none" stroke="#fffcd1" stroke-width="4"/>
+  <g id="daisy" transform="translate(217 81)" fill="#fffae0">
+   <ellipse cy="-15" rx="6" ry="14" transform="rotate(0)"/>
+   <ellipse cy="-15" rx="6" ry="14" transform="rotate(40)"/>
+   <ellipse cy="-15" rx="6" ry="14" transform="rotate(80)"/>
+   <ellipse cy="-15" rx="6" ry="14" transform="rotate(120)"/>
+   <ellipse cy="-15" rx="6" ry="14" transform="rotate(160)"/>
+   <ellipse cy="-15" rx="6" ry="14" transform="rotate(200)"/>
+   <ellipse cy="-15" rx="6" ry="14" transform="rotate(240)"/>
+   <ellipse cy="-15" rx="6" ry="14" transform="rotate(280)"/>
+   <ellipse cy="-15" rx="6" ry="14" transform="rotate(320)"/>
+   <circle r="10" fill="#ff992d"/>
+  </g>
+ </g>
+</g>
+<g id="armRight" inkscape:groupmode="layer" inkscape:label="04 · Веточка и ладонь">
+ <path fill="#ffad7a" d="M246 386L257 314L282 312L290 382Q269 394 246 386"/>
+ <g id="sprig">
+  <path d="M261 327Q304 246 282 179" fill="none" stroke="#cbeb77" stroke-width="5"/>
+  <path fill="#baf356" d="M286 211Q247 180 282 136Q313 165 286 211M284 252Q249 235 259 207Q290 217 284 252M286 236Q290 192 337 185Q330 226 286 236"/>
+  <path fill="#75c759" d="M280 276Q292 236 331 244Q317 277 280 276M273 294Q239 290 235 253Q266 256 273 294"/>
+  <path d="M285 201L282 161M292 230L319 201M281 246L264 221M284 272L314 252M266 286L244 264" fill="none" stroke="#427843" stroke-width="2.8"/>
+ </g>
+ <path fill="#ffad7a" d="M256 320Q242 303 249 288Q255 284 258 298L265 282Q271 274 274 283L272 290Q296 297 279 317Z"/>
+ <path d="M274 290L267 302M282 296L275 308" fill="none" stroke="#ce5849" stroke-width="3"/>
+ <path fill="#ffecba" d="M252 326L284 322L285 334L250 339Z"/>
 </g>
 </svg>
